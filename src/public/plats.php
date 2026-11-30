@@ -7,7 +7,7 @@ $ecoleManager = new EcoleManager();
 $utilisateurManager = new UtilisateurManager();
 
 // ----- Les 7 jours de la semaine en cours (onglets) -----
-$nomsDesJours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+$nomsDesJours = [$t['lundi'], $t['mardi'], $t['mercredi'], $t['jeudi'], $t['vendredi'], $t['samedi'], $t['dimanche']];
 $lundi = new DateTime('monday this week');
 
 $jours = [];
@@ -47,13 +47,13 @@ function lienJour(string $date, array $idsEtiquettes, ?int $idEcole): string
     return '?' . http_build_query(['jour' => $date, 'etiquettes' => $idsEtiquettes, 'ecole' => $idEcole]);
 }
 
-$titre = 'Plats – Tasty Home';
+$titre = $t['plats_onglet'] . ' – Tasty Home';
 $pageActive = 'plats';
 require __DIR__ . '/../includes/header.php';
 ?>
 
     <main>
-        <h1 class="page-titre">Plats<br>disponibles</h1>
+        <h1 class="page-titre"><?= $t['plats_titre_1'] ?><br><?= $t['plats_titre_2'] ?></h1>
 
         <!-- Onglets des jours -->
         <nav class="jours">
@@ -67,7 +67,7 @@ require __DIR__ . '/../includes/header.php';
 
         <!-- Filtres -->
         <details class="filtres" <?= $filtresActifs ? 'open' : '' ?>>
-            <summary>Filtres</summary>
+            <summary><?= $t['filtres'] ?></summary>
 
             <form method="get" class="filtres-contenu">
                 <input type="hidden" name="jour" value="<?= htmlspecialchars($jourChoisi) ?>">
@@ -87,7 +87,7 @@ require __DIR__ . '/../includes/header.php';
                 <?php } ?>
 
                 <fieldset class="filtres-groupe">
-                    <legend class="sur-titre">École</legend>
+                    <legend class="sur-titre"><?= $t['filtre_ecole'] ?></legend>
 
                     <?php foreach ($ecoles as $ecole) { ?>
                         <label class="tag">
@@ -99,15 +99,15 @@ require __DIR__ . '/../includes/header.php';
                 </fieldset>
 
                 <div class="filtres-boutons">
-                    <button type="submit" class="bouton bouton-plein">Appliquer</button>
-                    <a href="?jour=<?= htmlspecialchars($jourChoisi) ?>" class="bouton bouton-contour">Réinitialiser</a>
+                    <button type="submit" class="bouton bouton-plein"><?= $t['bouton_appliquer'] ?></button>
+                    <a href="?jour=<?= htmlspecialchars($jourChoisi) ?>" class="bouton bouton-contour"><?= $t['bouton_reinitialiser'] ?></a>
                 </div>
             </form>
         </details>
 
         <!-- Cartes des plats -->
         <?php if (empty($plats)) { ?>
-            <p class="aucun-plat">Aucun plat ce jour</p>
+            <p class="aucun-plat"><?= $t['aucun_plat'] ?></p>
         <?php } else { ?>
             <div class="grille-plats">
                 <?php foreach ($plats as $plat) {
@@ -128,7 +128,7 @@ require __DIR__ . '/../includes/header.php';
                                 <span class="carte-meta">
                                     <?= htmlspecialchars($ecole->getNom()) ?> · <?= htmlspecialchars($cuisinier->getNomAffiche()) ?>
                                 </span>
-                                <span class="carte-portions"><?= $plat->getNombreDePortion() ?> portions</span>
+                                <span class="carte-portions"><?= $plat->getNombreDePortion() ?> <?= $t['portions'] ?></span>
                             </div>
                         </div>
                     </a>

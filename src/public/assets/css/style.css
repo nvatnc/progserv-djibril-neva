@@ -60,6 +60,7 @@ img {
  
 .entete-menu {
     display: flex;
+    align-items: center;
     gap: 36px;
 }
  
@@ -87,6 +88,29 @@ img {
 .entete-barre {
     font-size: 12px;
     color: var(--gris-clair);
+}
+
+/* Choix de la langue (FR / EN) */
+.langues {
+    display: flex;
+    gap: 4px;
+    margin-left: 12px;
+}
+
+.langues button {
+    padding: 3px 6px;
+    font-family: var(--police);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--noir);
+    background: transparent;
+    border: var(--bordure);
+    cursor: pointer;
+}
+
+.langues button.actif {
+    color: var(--blanc);
+    background: var(--noir);
 }
 
 /* ----- Petits textes en capitales ----- */
