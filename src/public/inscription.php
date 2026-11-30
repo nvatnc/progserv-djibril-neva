@@ -32,41 +32,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // On valide les données
     if (empty($prenom)) {
-        $erreurs[] = "Le prénom est obligatoire.";
+        $erreurs[] = $t['erreur_prenom'];
     }
 
     if (empty($nom)) {
-        $erreurs[] = "Le nom est obligatoire.";
+        $erreurs[] = $t['erreur_nom'];
     }
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreurs[] = "L'adresse e-mail n'est pas valide.";
+        $erreurs[] = $t['erreur_email'];
     } else {
         // On récupère ce qu'il y a après le @ (ex. "heig-vd.ch")
         $morceaux = explode("@", $email);
         $domaine = $morceaux[1];
 
         if (!in_array($domaine, $domainesAutorises)) {
-            $erreurs[] = "Utilise ton adresse e-mail d'école (@heig-vd.ch, @epfl.ch ou @unil.ch).";
+            $erreurs[] = $t['erreur_email_ecole'];
         } elseif ($utilisateurManager->trouverParEmail($email) !== null) {
-            $erreurs[] = "Un compte existe déjà avec cette adresse e-mail.";
+            $erreurs[] = $t['erreur_email_existe'];
         }
     }
 
     if (empty($telephone)) {
-        $erreurs[] = "Le numéro WhatsApp est obligatoire.";
+        $erreurs[] = $t['erreur_telephone'];
     } elseif ($utilisateurManager->trouverParTelephone($telephone) !== null) {
-        $erreurs[] = "Ce numéro de téléphone est déjà utilisé.";
+        $erreurs[] = $t['erreur_telephone_existe'];
     }
 
     if ($ecoleManager->trouverParId($idEcole) === null) {
-        $erreurs[] = "Choisis ton école.";
+        $erreurs[] = $t['erreur_ecole'];
     }
 
     if (strlen($motDePasse) < 8) {
-        $erreurs[] = "Le mot de passe doit contenir au moins 8 caractères.";
+        $erreurs[] = $t['erreur_mot_de_passe'];
     } elseif ($motDePasse != $confirmation) {
-        $erreurs[] = "Les deux mots de passe ne sont pas identiques.";
+        $erreurs[] = $t['erreur_confirmation'];
     }
 
     // S'il n'y a aucune erreur, on crée le compte
@@ -90,20 +90,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-$titre = "Inscription – Tasty Home";
+$titre = $t['inscription_onglet'] . " – Tasty Home";
 $pageActive = "inscription";
 require __DIR__ . '/../includes/header.php';
 ?>
 
     <main>
-        <h1 class="page-titre">Créer<br><span class="rouge">un compte</span></h1>
+        <h1 class="page-titre"><?= $t['inscription_titre_1'] ?><br><span class="rouge"><?= $t['inscription_titre_2'] ?></span></h1>
 
         <section class="formulaire">
 
             <?php if ($compteCree) { ?>
 
-                <p class="message">Ton compte a bien été créé, <?= htmlspecialchars($prenom) ?> !</p>
-                <a href="connexion.php" class="bouton bouton-plein">Me connecter</a>
+                <p class="message"><?= $t['compte_cree'] ?> <?= htmlspecialchars($prenom) ?> !</p>
+                <a href="connexion.php" class="bouton bouton-plein"><?= $t['bouton_me_connecter'] ?></a>
 
             <?php } else { ?>
 
@@ -118,29 +118,29 @@ require __DIR__ . '/../includes/header.php';
                 <form action="inscription.php" method="POST">
 
                     <div class="champ">
-                        <label for="prenom">Prénom *</label>
+                        <label for="prenom"><?= $t['champ_prenom'] ?></label>
                         <input type="text" id="prenom" name="prenom" value="<?= htmlspecialchars($prenom) ?>" required>
                     </div>
 
                     <div class="champ">
-                        <label for="nom">Nom *</label>
+                        <label for="nom"><?= $t['champ_nom'] ?></label>
                         <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($nom) ?>" required>
                     </div>
 
                     <div class="champ">
-                        <label for="email">E-mail d'école *</label>
+                        <label for="email"><?= $t['champ_email'] ?></label>
                         <input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>" placeholder="prenom.nom@heig-vd.ch" required>
                     </div>
 
                     <div class="champ">
-                        <label for="telephone">Numéro WhatsApp *</label>
+                        <label for="telephone"><?= $t['champ_telephone'] ?></label>
                         <input type="tel" id="telephone" name="telephone" value="<?= htmlspecialchars($telephone) ?>" placeholder="079 123 45 67" required>
                     </div>
 
                     <div class="champ">
-                        <label for="ecole">École *</label>
+                        <label for="ecole"><?= $t['champ_ecole'] ?></label>
                         <select id="ecole" name="ecole" required>
-                            <option value="">-- Choisis ton école --</option>
+                            <option value=""><?= $t['choisir_ecole'] ?></option>
                             <?php foreach ($ecoles as $ecole) { ?>
                                 <option value="<?= $ecole->getId() ?>" <?php if ($ecole->getId() == $idEcole) { ?>selected<?php } ?>>
                                     <?= htmlspecialchars($ecole->getNom()) ?>
@@ -150,16 +150,16 @@ require __DIR__ . '/../includes/header.php';
                     </div>
 
                     <div class="champ">
-                        <label for="mot_de_passe">Mot de passe * (8 caractères minimum)</label>
+                        <label for="mot_de_passe"><?= $t['champ_mot_de_passe'] ?></label>
                         <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" required>
                     </div>
 
                     <div class="champ">
-                        <label for="confirmation">Confirmer le mot de passe *</label>
+                        <label for="confirmation"><?= $t['champ_confirmation'] ?></label>
                         <input type="password" id="confirmation" name="confirmation" minlength="8" required>
                     </div>
 
-                    <button type="submit" class="bouton bouton-plein">Créer mon compte →</button>
+                    <button type="submit" class="bouton bouton-plein"><?= $t['bouton_creer_compte'] ?></button>
                 </form>
 
             <?php } ?>

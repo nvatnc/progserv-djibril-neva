@@ -20,28 +20,28 @@ require __DIR__ . '/../includes/header.php';
             </p>
 
             <h1 class="accueil-titre">
-                Cuisine<br>
-                <span class="rouge">Donne</span><br>
-                Partage
+                <?= $t['accueil_titre_1'] ?><br>
+                <span class="rouge"><?= $t['accueil_titre_2'] ?></span><br>
+                <?= $t['accueil_titre_3'] ?>
             </h1>
 
             <hr class="separateur">
 
             <p class="accueil-intro">
-                L'entraide alimentaire entre étudiant·e·s<br>
-                des hautes écoles vaudoises. Gratuit.<br>
-                Fait maison. Entre pairs.
+                <?= $t['accueil_intro_1'] ?><br>
+                <?= $t['accueil_intro_2'] ?><br>
+                <?= $t['accueil_intro_3'] ?>
             </p>
 
             <div class="boutons">
-                <a href="/plats.php" class="bouton bouton-plein">Je veux un plat</a>
-                <a href="/plat-ajout.php" class="bouton bouton-contour">Je donne un plat</a>
+                <a href="/plats.php" class="bouton bouton-plein"><?= $t['bouton_veux_plat'] ?></a>
+                <a href="/plat-ajout.php" class="bouton bouton-contour"><?= $t['bouton_donne_plat'] ?></a>
             </div>
         </section>
 
         <!-- Colonne de droite : photo -->
         <div class="accueil-photo">
-            <img src="/assets/img/accueil.jpg" alt="Assiette de pâtes maison">
+            <img src="/assets/img/accueil.jpg" alt="<?= $t['accueil_photo'] ?>">
         </div>
 
     </main>

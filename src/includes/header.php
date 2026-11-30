@@ -3,11 +3,14 @@
 // Avant de l'inclure, la page définit :
 //     $titre      : le titre de l'onglet (ex. "Plats")
 //     $pageActive : le lien du menu à souligner ("plats", "profil" ou "connexion")
+// $language et $t viennent de bootstrap.php (chargé avant par la page)
 $titre = $titre ?? 'Tasty Home';
 $pageActive = $pageActive ?? '';
+$language = $language ?? 'fr';
+$t = $t ?? [];
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $language ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -29,12 +32,18 @@ $pageActive = $pageActive ?? '';
         <a href="/" class="entete-logo">Tasty Home</a>
 
         <nav class="entete-menu">
-            <a href="/plats.php" class="<?= $pageActive === 'plats' ? 'actif' : '' ?>">Plats</a>
-            <a href="/profil.php" class="<?= $pageActive === 'profil' ? 'actif' : '' ?>">Mon profil</a>
+            <a href="/plats.php" class="<?= $pageActive === 'plats' ? 'actif' : '' ?>"><?= $t['menu_plats'] ?></a>
+            <a href="/profil.php" class="<?= $pageActive === 'profil' ? 'actif' : '' ?>"><?= $t['menu_profil'] ?></a>
             <span class="entete-compte">
-                <a href="/connexion.php" class="<?= $pageActive === 'connexion' ? 'actif' : '' ?>">Connexion</a>
+                <a href="/connexion.php" class="<?= $pageActive === 'connexion' ? 'actif' : '' ?>"><?= $t['menu_connexion'] ?></a>
                 <span class="entete-barre">/</span>
-                <a href="/inscription.php" class="<?= $pageActive === 'inscription' ? 'actif' : '' ?>">Inscription</a>
+                <a href="/inscription.php" class="<?= $pageActive === 'inscription' ? 'actif' : '' ?>"><?= $t['menu_inscription'] ?></a>
             </span>
+
+            <!-- Choix de la langue -->
+            <form method="POST" class="langues">
+                <button type="submit" name="language" value="fr" class="<?= $language === 'fr' ? 'actif' : '' ?>">FR</button>
+                <button type="submit" name="language" value="en" class="<?= $language === 'en' ? 'actif' : '' ?>">EN</button>
+            </form>
         </nav>
     </header>
