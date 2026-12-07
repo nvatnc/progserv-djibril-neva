@@ -480,6 +480,168 @@ img {
     border-color: var(--rouge);
 }
 
+/* =========================================================
+   PAGE DÉTAIL D'UN PLAT
+   ========================================================= */
+.barre-retour {
+    padding: 18px var(--marge);
+    border-bottom: var(--bordure);
+}
+
+.barre-retour a {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.barre-retour a:hover {
+    text-decoration: underline;
+}
+
+.plat-detail {
+    display: grid;
+    grid-template-columns: 54fr 46fr;
+    min-height: calc(100vh - 112px);
+}
+
+.plat-photo {
+    background: #d9cfb4; /* couleur de secours si la photo manque */
+    border-right: var(--bordure);
+    overflow: hidden;
+}
+
+.plat-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.plat-infos {
+    padding: 56px 48px;
+    background: var(--blanc);
+}
+
+.plat-titre {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+
+.cuisinier {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: var(--bordure);
+    object-fit: cover;
+}
+
+.avatar-vide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    background: var(--beige);
+}
+
+.cuisinier-nom {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.cuisinier-ecole {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris-clair);
+}
+
+.badge-ecole {
+    margin-left: 12px;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blanc);
+    background: var(--noir);
+}
+
+.separateur-fin {
+    margin: 28px 0;
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.plat-description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gris);
+    margin-bottom: 32px;
+}
+
+.plat-chiffres {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.plat-label {
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris-clair);
+}
+
+.plat-valeur {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.plat-etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 36px;
+}
+
+.etiquette {
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: var(--bordure);
+}
+
+.bouton-whatsapp {
+    display: block;
+    padding: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--blanc);
+    background: var(--rouge);
+    transition: background 0.15s;
+}
+
+.bouton-whatsapp:hover {
+    background: var(--noir);
+}
+
 /* ----- Tablette et téléphone ----- */
 @media (max-width: 900px) {
     :root {
@@ -498,6 +660,20 @@ img {
         padding-top: 48px;
     }
  
+    .plat-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .plat-photo {
+        height: 300px;
+        border-right: none;
+        border-bottom: var(--bordure);
+    }
+
+    .plat-infos {
+        padding: 36px var(--marge);
+    }
+
     .accueil-photo {
         height: 320px;
         border-left: none;
@@ -506,6 +682,22 @@ img {
 }
  
 @media (max-width: 500px) {
+    .entete {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 14px var(--marge);
+        gap: 10px;
+    }
+
+    .entete-menu {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    .langues {
+        margin-left: 0;
+    }
+
     .entete-logo {
         font-size: 12px;
     }
