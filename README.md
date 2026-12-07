@@ -1,206 +1,222 @@
-# HEIG-VD ProgServ2 Course PHP Template
+# Tasty Home
 
-Ce modèle de projet est conçu pour les étudiant.es du cours
-[_"Programmation Serveur 2 (ProgServ2)"_](https://github.com/heig-vd-progserv-course/heig-vd-progserv2-course)
-à la [HEIG-VD](https://heig-vd.ch).
+**Tasty Home** est une application web d'entraide entre étudiant·e·s des hautes écoles vaudoises (HEIG-VD, EPFL, UNIL). Les étudiant·e·s qui cuisinent peuvent **donner gratuitement** leurs plats faits maison à d'autres étudiant·e·s, pour réduire le gaspillage et créer de l'entraide.
 
-Il fournit une structure de base pour les projets PHP avec les éléments suivants
-:
+Projet réalisé dans le cadre du cours **ProgServ2** à la [HEIG-VD](https://heig-vd.ch).
 
-- Un serveur [Apache](https://httpd.apache.org/) avec
-  [PHP 8.5](https://www.php.net/) et les extensions nécessaires pour se
-  connecter à une base de données [MariaDB](https://mariadb.org/).
-- Une base de données [MariaDB](https://mariadb.org/) préconfigurée avec un
-  utilisateur et un mot de passe par défaut. Dans vos scripts PHP, utilisez le
-  nom d'hôte `mariadb` et les identifiants définis dans le fichier
-  `compose.yaml`.
-- Une interface web [phpMyAdmin](https://www.phpmyadmin.net/) pour gérer la base
-  de données MariaDB en utilisant les mêmes identifiants que ceux définis dans
-  le fichier `compose.yaml`.
-- Un serveur SMTP [Mailpit](https://mailpit.axllent.org/) pour tester l'envoi
-  d'e-mails depuis votre application PHP.
-- Des configurations recommandées pour l'éditeur de code
-  [Visual Studio Code](https://code.visualstudio.com/), y compris des extensions
-  utiles pour le développement PHP et la gestion de bases de données
-  ([PHP Intelephense](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client),
-  [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode),
-  [SQLite Viewer](https://marketplace.visualstudio.com/items?itemName=qwtel.sqlite-viewer)).
+- 🌐 **Application en ligne** : <https://tastyhome.bikenb.ch/>
+- 📄 **Cahier des charges** : [`cahierdescharges.md`](cahierdescharges.md)
+- 🗂️ **Schémas de la base de données** : [`schemas/MCDMLD.png`](schemas/MCDMLD.png)
 
-Tous ses éléments sont configurés pour fonctionner avec
-[Docker Compose](https://docs.docker.com/compose/), ce qui permet de créer un
-environnement de développement isolé et reproductible.
+## Équipe
 
-N'hésitez pas à personnaliser ce modèle et ce document pour ajouter des
-instructions spécifiques à votre projet ou des détails supplémentaires sur la
-configuration et l'utilisation du projet.
+- Djibril Dieye
+- Neva Tunca
 
-## Utiliser ce modèle pour votre projet
+## Table des matières
 
-1. Cliquez sur le bouton "Use this template" (Utiliser ce modèle) sur la page
-   GitHub de ce dépôt.
-2. Donnez un nom à votre nouveau dépôt et configurez les options selon vos
-   préférences.
-3. Invitez les membres de votre équipe à collaborer sur le projet en leur
-   donnant accès au dépôt (si applicable).
-4. Chaque membre de l'équipe doit cloner le nouveau dépôt sur sa machine locale
-   pour commencer à travailler sur le projet.
-5. Utilisez le workflow GitHub étudié en cours pour gérer les branches, les
-   commits et les pull requests afin de collaborer efficacement sur le projet.
+- [Fonctionnalités](#fonctionnalités)
+- [Technologies](#technologies)
+- [Structure du projet](#structure-du-projet)
+- [Base de données](#base-de-données)
+- [Programmation orientée objet](#programmation-orientée-objet)
+- [Sécurité](#sécurité)
+- [Gestion multilingue (i18n)](#gestion-multilingue-i18n)
+- [Lancer le projet en local](#lancer-le-projet-en-local)
+- [Déploiement sur Infomaniak](#déploiement-sur-infomaniak)
+- [Avancement du projet](#avancement-du-projet)
+- [Utilisation de l'IA](#utilisation-de-lia)
+
+## Fonctionnalités
+
+### Réalisées
+
+| Page | Description |
+| --- | --- |
+| **Accueil** (`index.php`) | Présentation de l'application, liste des écoles lue depuis la base de données, boutons « Je veux un plat » et « Je donne un plat ». |
+| **Plats disponibles** (`plats.php`) | Onglets des 7 jours de la semaine, cartes des plats du jour choisi (photo, nom, école et cuisinier·ère, portions) et filtres combinables par étiquettes et par école. |
+| **Détail d'un plat** (`plat.php?id=…`) | Photo, cuisinier·ère et école, description, date de disponibilité, portions restantes, étiquettes et bouton **« Contacter sur WhatsApp »**. |
+| **Inscription** (`inscription.php`) | Création de compte avec validation des champs, adresse e-mail d'école obligatoire (@heig-vd.ch, @epfl.ch, @unil.ch) et mot de passe haché. |
+| **Langue FR / EN** | Toutes les pages sont disponibles en français et en anglais. Le choix est mémorisé dans un cookie. |
+
+### À venir
+
+- Connexion et déconnexion (sessions)
+- Profil de l'utilisateur·trice et liste de ses plats
+- Ajout, modification et suppression de ses propres plats
+- Envoi d'e-mails
+
+## Technologies
+
+- **PHP 8** (programmation orientée objet, PDO)
+- **MariaDB / MySQL**
+- **HTML / CSS** (sans framework, d'après la maquette Figma)
+- **Docker Compose** pour le développement : Apache, MariaDB, phpMyAdmin, Mailpit
+- **Infomaniak** pour l'hébergement
 
 ## Structure du projet
 
-- `.devcontainer/`: Contient la configuration pour le développement dans un
-  conteneur Debian (Trixie) avec Visual Studio Code.
-- `.vscode/`: Contient les paramètres recommandés pour Visual Studio Code.
-- `.gitignore`: Fichier de configuration pour Git, spécifiant les fichiers et
-  dossiers à ignorer.
-- `compose.yaml`: Fichier de configuration pour Docker Compose, définissant les
-  services nécessaires pour le projet, avec :
-  - [Apache](https://httpd.apache.org/) : Serveur web pour exécuter les fichiers
-    PHP.
-  - [MariaDB](https://mariadb.org/) : Base de données relationnelle.
-  - [phpMyAdmin](https://www.phpmyadmin.net/) : Interface web pour gérer la base
-    de données MariaDB.
-  - [Mailpit](https://mailpit.axllent.org/) : Serveur SMTP pour tester l'envoi
-    d'e-mails.
-- `index.php`: Fichier PHP principal du projet.
-- `script.sql`: Fichier SQL pour créer la table `my_table` dans la base de
-  données.
-- `README.md`: Ce fichier de documentation.
+Seul le dossier `src/public/` est accessible depuis le navigateur. Les classes, la configuration et les traductions sont en dehors, donc impossibles à ouvrir avec une URL.
 
-## Ouvrir le projet localement
-
-> [!NOTE]
->
-> Il est important d'ouvrir le dossier du projet directement et non un dossier
-> parent.
->
-> Pensez à bien ouvrir le dossier du projet lui-même (celui qui contient ce
-> fichier README.md) et non un dossier parent. Ouvrir un dossier parent peut
-> entraîner des problèmes de configuration et de fonctionnement de Visual Studio
-> Code.
-
-1. Clonez ce dépôt sur votre machine locale.
-2. Ouvrez ce dossier dans Visual Studio Code.
-
-## Ouvrir le projet dans un conteneur de développement
-
-Si vous avez l'extension
-[Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-installée, Visual Studio Code vous proposera d'ouvrir le projet dans un
-conteneur Docker.
-
-Acceptez cette proposition pour bénéficier d'un environnement de développement
-préconfiguré.
-
-Si aucune notification n'apparaît, vous pouvez ouvrir manuellement le conteneur
-en utilisant la commande _"Dev Containers: Reopen in Container"_ dans la palette
-de commandes (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> sur Windows/Linux ou
-<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> sur macOS).
-
-## Démarrer les services Docker
-
-Pour démarrer les services Docker nécessaires à développer des applications PHP,
-ouvrez un terminal intégré dans Visual Studio Code et exécutez la commande
-suivante :
-
-```bash
-# Démarre tous les services définis dans le fichier compose.yaml
-docker compose up
+```text
+progserv-djibril-neva/
+├── db/
+│   ├── schema.sql            # Création des tables (MPD)
+│   └── insert.sql            # Données de départ (écoles, catégories, étiquettes, données de test)
+├── schemas/
+│   └── MCDMLD.png            # Modèles conceptuel et logique
+├── src/
+│   ├── config/               # PRIVÉ
+│   │   ├── database.ini          # Identifiants de la base (jamais versionné)
+│   │   └── database.ini.example  # Modèle à copier
+│   ├── classes/              # PRIVÉ : classes PHP (POO)
+│   │   ├── Database.php
+│   │   ├── Manager.php
+│   │   ├── Ecole.php          + EcoleManager.php
+│   │   ├── Plat.php           + PlatManager.php
+│   │   ├── Utilisateur.php    + UtilisateurManager.php
+│   │   └── Etiquette.php      + EtiquetteManager.php
+│   ├── includes/             # PRIVÉ : fichiers communs à toutes les pages
+│   │   ├── bootstrap.php         # Chargement des classes et de la langue
+│   │   ├── translations.php      # Textes en français et en anglais
+│   │   ├── header.php            # En-tête et menu
+│   │   └── footer.php
+│   └── public/               # PUBLIC : les pages du site
+│       ├── index.php
+│       ├── plats.php
+│       ├── plat.php
+│       ├── inscription.php
+│       └── assets/
+│           ├── css/style.css
+│           └── img/
+├── cahierdescharges.md
+├── compose.yaml
+└── README.md
 ```
 
-Ceci va démarrer les services suivants dans des conteneurs Docker :
+## Base de données
 
-- Apache (port 8080) : Serveur web pour exécuter les fichiers PHP.
-- MariaDB (port 3306) : Base de données relationnelle.
-- phpMyAdmin (port 9090) : Interface web pour gérer la base de données MariaDB.
-- Mailpit (ports 1025 et 8025) : Serveur SMTP pour tester l'envoi d'e-mails.
+La base contient 6 tables :
 
-## Se connecter à la base de données MariaDB avec phpMyAdmin
+| Table | Rôle |
+| --- | --- |
+| `ecoles` | Les écoles (HEIG-VD, EPFL, UNIL). |
+| `utilisateurs` | Les comptes : prénom, nom, e-mail d'école, mot de passe haché, photo, numéro WhatsApp et école. |
+| `plats` | Les plats proposés : nom, description, photo, nombre de portions, date de disponibilité et cuisinier·ère. |
+| `categories` | Les groupes d'étiquettes (« Type de plat », « Ingrédients »). |
+| `etiquettes` | Les étiquettes utilisées pour les filtres (Boeuf, Poulet, Végétarien, Gluten, Lactose…). |
+| `plats_etiquettes` | Table de liaison : un plat peut avoir plusieurs étiquettes. |
 
-La configuration Docker Compose inclut également phpMyAdmin, un outil web pour
-gérer les bases de données MariaDB.
+Le MCD et le MLD sont dans [`schemas/MCDMLD.png`](schemas/MCDMLD.png), et le MPD dans [`db/schema.sql`](db/schema.sql).
 
-Pour accéder à phpMyAdmin, ouvrez votre navigateur et rendez-vous à l'adresse
-suivante : <http://localhost:9090>.
+## Programmation orientée objet
 
-Vous pourrez alors vous connecter à la base de données en utilisant les
-identifiants décrits dans le fichier `compose.yaml` (par défaut, l'utilisateur
-est `username` et le mot de passe est `password`).
+Le code est organisé en classes, chargées automatiquement par `src/includes/bootstrap.php` (autoloader).
 
-## Exécuter des requêtes SQL sur la base de données MariaDB
+| Classe | Rôle |
+| --- | --- |
+| `Database` | Crée la connexion PDO **une seule fois** (propriété `static`) à partir de `config/database.ini`. |
+| `Manager` | Classe **abstraite** parente de tous les managers. Elle récupère la connexion, et les managers en **héritent**. |
+| `Ecole`, `Plat`, `Utilisateur`, `Etiquette` | Représentent une ligne de la base : attributs `private`, constructeur et getters (**encapsulation**). |
+| `EcoleManager`, `PlatManager`, `UtilisateurManager`, `EtiquetteManager` | Contiennent **toutes les requêtes SQL** : chercher, ajouter, modifier, supprimer. |
 
-Une fois connecté à la base de données MariaDB via phpMyAdmin, vous pouvez
-exécuter des requêtes SQL pour créer des tables, insérer des données ou
-effectuer d'autres opérations sur la base de données.
+Les pages ne contiennent aucune requête SQL. Elles appellent les managers, par exemple :
 
-1. Ouvrez/créez un fichier SQL dans Visual Studio Code (par exemple,
-   `script.sql`).
-2. Écrivez votre requête SQL dans ce fichier (par exemple, une requête pour
-   créer une table ou insérer des données).
-3. Dans l'onglet "SQL" de phpMyAdmin, vous pouvez copier et coller votre requête
-   SQL depuis le fichier `script.sql` et l'exécuter pour appliquer les
-   modifications à la base de données.
+```php
+require __DIR__ . '/../includes/bootstrap.php';
 
-## Voir les données de la table `my_table`
-
-Une fois le ou les scripts SQL exécutés, vous pouvez vérifier que les données
-ont été correctement insérées dans la table `my_table` dans le menu latéral
-gauche de phpMyAdmin. Cliquez sur le nom de la base de données, puis sur le nom
-de la table pour voir les données.
-
-## Exécuter vos scripts PHP
-
-La configuration Docker Compose inclut un serveur web Apache avec PHP, ce qui
-vous permet d'exécuter vos scripts PHP directement dans le conteneur.
-
-Le serveur sera accessible à l'adresse <http://localhost:8080> dans votre
-navigateur.
-
-La liste des fichiers PHP disponibles sera affichée, et vous pourrez cliquer sur
-un fichier pour l'exécuter.
-
-Les scripts PHP peuvent se connecter à la base de données MariaDB en utilisant
-le nom d'hôte `mariadb` et les identifiants définis dans le fichier
-`compose.yaml`.
-
-En accédant à l'adresse <http://localhost:8080/public/index.php>, vous pourrez
-exécuter le script PHP principal du projet.
-
-La page d'accueil de démonstration affiche un message de bienvenue et utilise la
-base de données MariaDB pour afficher les données de la table `my_table`.
-
-## Visualiser les e-mails envoyés par votre application PHP
-
-Le serveur SMTP Mailpit est inclus dans la configuration Docker Compose pour
-vous permettre de tester l'envoi d'e-mails depuis votre application PHP.
-
-Pour accéder à l'interface web de Mailpit, ouvrez votre navigateur et
-rendez-vous à l'adresse suivante : <http://localhost:8025>.
-
-Vous y verrez la liste des e-mails envoyés par votre application PHP, ainsi que
-leur contenu et les détails de l'envoi.
-
-Si vous fermez/redémarrez Mailpit, les e-mails précédemment envoyés seront
-perdus, car ils ne sont pas stockés de manière persistante.
-
-## Arrêter les services Docker
-
-Si vous avez exécuté la commande `docker compose up` pour démarrer les services
-Docker, vous pouvez les arrêter avec le raccourci clavier
-<kbd>Ctrl</kbd>+<kbd>C</kbd> dans le terminal où la commande a été exécutée.
-Cela arrêtera les services et libérera les ressources utilisées par les
-conteneurs Docker.
-
-Sinon, vous pouvez également arrêter les services Docker en ouvrant un terminal
-intégré dans Visual Studio Code et en exécutant la commande suivante :
-
-```bash
-# Arrête tous les services définis dans le fichier compose.yaml
-docker compose down
+$platManager = new PlatManager();
+$plats = $platManager->trouverParDate('2026-12-01');
 ```
 
-Lorsque vous fermez Visual Studio Code, les conteneurs Docker seront
-automatiquement arrêtés. Dès que vous rouvrez Visual Studio Code et que vous
-exécutez à nouveau la commande `docker compose up`, les services Docker seront
-redémarrés.
+## Sécurité
+
+| Attaque | Protection |
+| --- | --- |
+| **Injection SQL** | Toutes les requêtes sont **préparées** avec des paramètres nommés et `bindValue()`. |
+| **XSS** | Toutes les données affichées (formulaire, base de données, URL) passent par `htmlspecialchars()`. |
+| **Mots de passe** | Hachés avec `password_hash()` avant d'être enregistrés, jamais stockés en clair. |
+| **Données invalides** | Validation côté serveur : champs obligatoires, format de l'e-mail (`filter_var`), domaine d'école, longueur du mot de passe, e-mail et numéro uniques, nombre de portions positif. |
+| **Fichiers sensibles** | `config/database.ini` est en dehors de `public/` et n'est pas versionné (`.gitignore`). |
+| **Cookie de langue** | Sa valeur est vérifiée avec `array_key_exists()` : seules `fr` et `en` sont acceptées. |
+
+Exemple de requête préparée :
+
+```php
+$sql = "SELECT * FROM utilisateurs WHERE email = :email";
+$stmt = $this->pdo->prepare($sql);
+$stmt->bindValue(':email', $email);
+$stmt->execute();
+```
+
+## Gestion multilingue (i18n)
+
+- Tous les textes de l'interface sont dans `src/includes/translations.php`, avec un tableau `fr` et un tableau `en` qui ont les mêmes clés.
+- Les boutons **FR / EN** du menu envoient la langue choisie en POST. Elle est enregistrée dans un cookie `language` pendant 30 jours avec `setcookie()`, puis la page est rechargée.
+- À chaque page, `bootstrap.php` lit `$_COOKIE['language']`. La langue par défaut est le français.
+- Dans les pages, les textes sont affichés avec `$t['cle']`, par exemple `<?= $t['menu_plats'] ?>`.
+
+Les contenus de la base de données (noms des plats, des écoles et des étiquettes) ne sont pas traduits : seule l'interface l'est.
+
+## Lancer le projet en local
+
+**Prérequis** : [Docker Desktop](https://www.docker.com/products/docker-desktop/) et [Visual Studio Code](https://code.visualstudio.com/).
+
+1. Cloner le dépôt et l'ouvrir dans Visual Studio Code.
+2. Créer le fichier de configuration à partir du modèle :
+
+   ```bash
+   cp src/config/database.ini.example src/config/database.ini
+   ```
+
+3. Démarrer les services :
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Ouvrir phpMyAdmin sur <http://localhost:9090> (utilisateur `username`, mot de passe `password`), sélectionner la base `my_database`, puis importer `db/schema.sql` et ensuite `db/insert.sql`.
+5. Ouvrir l'application sur <http://localhost:8080>.
+
+| Service | Adresse |
+| --- | --- |
+| Application | <http://localhost:8080> |
+| phpMyAdmin | <http://localhost:9090> |
+| Mailpit (e-mails de test) | <http://localhost:8025> |
+
+Pour arrêter les services : `docker compose down`.
+
+> Les plats de test ont des dates fixes. Pour les voir dans les onglets de la semaine en cours, on peut décaler leurs dates dans phpMyAdmin, par exemple :
+> `UPDATE plats SET date_de_disponibilite = DATE_ADD(date_de_disponibilite, INTERVAL 7 DAY);`
+
+## Déploiement sur Infomaniak
+
+L'application est déployée sur <https://tastyhome.bikenb.ch/>.
+
+1. **Base de données** : dans le Manager Infomaniak, créer la base MariaDB et un utilisateur, puis donner à cet utilisateur les droits sur la base.
+2. **Tables** : dans phpMyAdmin, sélectionner la base, puis importer `db/schema.sql` (sans la ligne `USE my_database;`, car la base porte un autre nom) et `db/insert.sql`.
+3. **Fichiers** : se connecter en SFTP (par exemple avec FileZilla) et envoyer `src/classes/`, `src/config/`, `src/includes/` et `src/public/` dans le dossier du site (`sites/tastyhome.bikenb.ch/`).
+4. **Configuration** : sur le serveur, remplir `config/database.ini` avec les identifiants Infomaniak (hôte, nom de la base, utilisateur, mot de passe). Ce fichier n'est jamais versionné.
+5. **Dossier du site** : dans le Manager, menu « Avancé » du site, définir l'emplacement du site sur `/sites/tastyhome.bikenb.ch/public`, pour que seul ce dossier soit accessible depuis Internet.
+
+**Vérification** : <https://tastyhome.bikenb.ch/> affiche la page d'accueil avec les écoles lues depuis la base, et <https://tastyhome.bikenb.ch/config/database.ini> renvoie une erreur 404.
+
+## Avancement du projet
+
+| # | Critère | État |
+| --- | --- | --- |
+| 1 | Cahier des charges | ✅ |
+| 2 | Maquette (Figma) | ✅ |
+| 3 | MCD, MLD et MPD | ✅ |
+| 4 | Déploiement sur Infomaniak | ✅ | 
+| 5 | Programmation orientée objet | ✅ |
+| 6 | Sécurité (injection SQL, XSS) | ✅ |
+| 7 | Gestion multilingue (i18n) | ✅ | 
+| 8 | Sessions, authentification et autorisation | ⏳ à venir |
+| 9 | Envoi d'e-mails | ⏳ à venir |
+
+## Utilisation de l'IA
+
+- Mise en page du cahier des charges
+- Aide à la maquette
+- Aide sur l'ensemble du projet notamment à la mise en place de la structure POO, de la sécurité, de la gestion multilingue et des pages (Claude). Le code a ensuite été relu afin d'être adapté au cours et testé par l'équipe
