@@ -14,6 +14,7 @@ CREATE TABLE utilisateurs (
     photo_de_profil VARCHAR(255) NOT NULL,
     numero_de_telephone VARCHAR(20) NOT NULL UNIQUE,
     id_ecole INTEGER NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'utilisateur'
     FOREIGN KEY (id_ecole) REFERENCES ecoles(id)
 );
 
