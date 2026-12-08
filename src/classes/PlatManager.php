@@ -46,6 +46,15 @@ class PlatManager extends Manager
         return $this->creerPlats($stmt->fetchAll());
     }
 
+    public function trouverTous(): array
+    {
+        $sql = "SELECT * FROM plats ORDER BY date_de_disponibilite DESC";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return $this->creerPlats($stmt->fetchAll());
+    }
+
     public function trouverParUtilisateur(int $id_utilisateur): array
     {
         $sql = "SELECT * FROM plats WHERE id_utilisateur = :id_utilisateur";

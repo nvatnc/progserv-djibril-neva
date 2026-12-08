@@ -10,8 +10,9 @@ class Utilisateur
     private string $photo_de_profil;
     private string $numero_de_telephone;
     private int $id_ecole;
+    private string $role;
 
-    public function __construct(?int $id, string $prenom, string $nom, string $email, string $mot_de_passe, string $photo_de_profil, string $numero_de_telephone, int $id_ecole)
+    public function __construct(?int $id, string $prenom, string $nom, string $email, string $mot_de_passe, string $photo_de_profil, string $numero_de_telephone, int $id_ecole, string $role = 'utilisateur')
     {
         $this->id = $id;
         $this->prenom = $prenom;
@@ -21,6 +22,7 @@ class Utilisateur
         $this->photo_de_profil = $photo_de_profil;
         $this->numero_de_telephone = $numero_de_telephone;
         $this->id_ecole = $id_ecole;
+        $this->role = $role;
     }
 
     public function getId(): ?int
@@ -61,6 +63,11 @@ class Utilisateur
     public function getIdEcole(): int
     {
         return $this->id_ecole;
+    }
+
+    public function getRole(): string
+    {
+        return $this->role;
     }
 
     public function getNomAffiche(): string

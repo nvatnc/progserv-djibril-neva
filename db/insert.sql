@@ -88,3 +88,8 @@ INSERT INTO plats_etiquettes (id_plat, id_etiquette) VALUES
   ((SELECT id FROM plats WHERE nom_du_plat = 'Salade quinoa vegan'), (SELECT id FROM etiquettes WHERE nom_etiquette = 'Vegan')),
   ((SELECT id FROM plats WHERE nom_du_plat = 'Salade quinoa vegan'), (SELECT id FROM etiquettes WHERE nom_etiquette = 'Légumes')),
   ((SELECT id FROM plats WHERE nom_du_plat = 'Salade quinoa vegan'), (SELECT id FROM etiquettes WHERE nom_etiquette = 'Féculents'));
+
+
+
+-- Léa est l'administratrice du site (les autres gardent le rôle 'utilisateur' par défaut)
+UPDATE utilisateurs SET role = 'admin' WHERE email = 'lea.martin@heig-vd.ch';

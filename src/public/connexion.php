@@ -27,6 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Authentification réussie : on stocke les infos dans la session
         $_SESSION['user_id'] = $utilisateur->getId();
         $_SESSION['prenom'] = $utilisateur->getPrenom();
+        $_SESSION['role'] = $utilisateur->getRole();
 
         // On redirige vers les plats
         header('Location: plats.php');

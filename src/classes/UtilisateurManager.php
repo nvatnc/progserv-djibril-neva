@@ -34,8 +34,8 @@ class UtilisateurManager extends Manager
 
     public function ajouter(Utilisateur $utilisateur): int
     {
-        $sql = "INSERT INTO utilisateurs (prenom, nom, email, mot_de_passe, photo_de_profil, numero_de_telephone, id_ecole)
-                VALUES (:prenom, :nom, :email, :mot_de_passe, :photo_de_profil, :numero_de_telephone, :id_ecole)";
+        $sql = "INSERT INTO utilisateurs (prenom, nom, email, mot_de_passe, photo_de_profil, numero_de_telephone, id_ecole, role)
+                VALUES (:prenom, :nom, :email, :mot_de_passe, :photo_de_profil, :numero_de_telephone, :id_ecole, :role)";
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindValue(':prenom', $utilisateur->getPrenom());
         $stmt->bindValue(':nom', $utilisateur->getNom());
@@ -44,6 +44,7 @@ class UtilisateurManager extends Manager
         $stmt->bindValue(':photo_de_profil', $utilisateur->getPhotoDeProfil());
         $stmt->bindValue(':numero_de_telephone', $utilisateur->getNumeroDeTelephone());
         $stmt->bindValue(':id_ecole', $utilisateur->getIdEcole());
+        $stmt->bindValue(':role', $utilisateur->getRole());
         $stmt->execute();
 
         return (int) $this->pdo->lastInsertId();
@@ -63,7 +64,8 @@ class UtilisateurManager extends Manager
             $row['mot_de_passe'],
             $row['photo_de_profil'],
             $row['numero_de_telephone'],
-            $row['id_ecole']
+            $row['id_ecole'],
+            $row['role']
         );
     }
 }
