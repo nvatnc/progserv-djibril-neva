@@ -22,8 +22,10 @@ if ($plat === null) {
     exit();
 }
 
-// Vérifie les droits : seul la personne qui a publié le plat peut le supprimer
-if (!$plat->appartientA($_SESSION['user_id'])) {
+// Vérifie les droits : seuls la personne qui a publié le plat et l'admin peuvent le supprimer
+$estAdmin = ($_SESSION['role'] ?? '') === 'admin';
+
+if (!$plat->appartientA($_SESSION['user_id']) && !$estAdmin) {
     // Refuse l'accès avec une erreur 403 Forbidden
     http_response_code(403);
     exit();
@@ -31,5 +33,10 @@ if (!$plat->appartientA($_SESSION['user_id'])) {
 
 $platManager->supprimer($plat->getId());
 
-header('Location: profil.php?message=supprime');
+// L'admin qui supprime depuis sa page y retourne, les autres retournent au profil
+if (isset($_POST["retour"]) && $_POST["retour"] == "admin") {
+    header('Location: admin.php?message=supprime');
+} else {
+    header('Location: profil.php?message=supprime');
+}
 exit();

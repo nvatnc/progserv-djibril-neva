@@ -85,6 +85,7 @@ $translations = [
 
         // Connexion / déconnexion
         'menu_deconnexion' => 'Déconnexion',
+        'menu_admin' => 'Admin',
         'connexion_onglet' => 'Connexion',
         'connexion_titre_1' => 'Se',
         'connexion_titre_2' => 'connecter',
@@ -123,6 +124,14 @@ $translations = [
         'erreur_portions' => 'Le nombre de portions doit être entre 1 et 20.',
         'erreur_jour' => 'Choisis un jour dans les 7 prochains jours.',
         'erreur_etiquette' => "Une des étiquettes choisies n'existe pas.",
+
+        // Page admin
+        'admin_onglet' => 'Administration',
+        'admin_titre_1' => 'Espace',
+        'admin_titre_2' => 'admin',
+        'admin_tous_plats' => 'Tous les plats',
+        'admin_aucun_plat' => "Aucun plat n'a été publié.",
+        'admin_plat_supprime' => 'Le plat a bien été supprimé.',
     ],
     'en' => [
         // Menu
@@ -207,6 +216,7 @@ $translations = [
 
         // Log in / log out
         'menu_deconnexion' => 'Log out',
+        'menu_admin' => 'Admin',
         'connexion_onglet' => 'Log in',
         'connexion_titre_1' => 'Log',
         'connexion_titre_2' => 'in',
@@ -245,5 +255,13 @@ $translations = [
         'erreur_portions' => 'The number of portions must be between 1 and 20.',
         'erreur_jour' => 'Choose a day within the next 7 days.',
         'erreur_etiquette' => 'One of the selected tags does not exist.',
+
+        // Admin page
+        'admin_onglet' => 'Administration',
+        'admin_titre_1' => 'Admin',
+        'admin_titre_2' => 'area',
+        'admin_tous_plats' => 'All dishes',
+        'admin_aucun_plat' => 'No dish has been published.',
+        'admin_plat_supprime' => 'The dish has been deleted.',
     ],
 ];

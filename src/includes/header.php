@@ -34,6 +34,10 @@ $t = $t ?? [];
         <nav class="entete-menu">
             <a href="/plats.php" class="<?= $pageActive === 'plats' ? 'actif' : '' ?>"><?= $t['menu_plats'] ?></a>
             <a href="/profil.php" class="<?= $pageActive === 'profil' ? 'actif' : '' ?>"><?= $t['menu_profil'] ?></a>
+            <?php if (($_SESSION['role'] ?? '') === 'admin') { ?>
+                <!-- Lien visible seulement pour l'admin -->
+                <a href="/admin.php" class="<?= $pageActive === 'admin' ? 'actif' : '' ?>"><?= $t['menu_admin'] ?></a>
+            <?php } ?>
             <span class="entete-compte">
                 <?php if (isset($_SESSION['user_id'])) { ?>
                     <!-- Connecté : on affiche le prénom et le lien de déconnexion -->
