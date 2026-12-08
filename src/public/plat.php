@@ -1,6 +1,12 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
 
+// Page réservée aux personnes connectées
+if (!isset($_SESSION['user_id'])) {
+    header('Location: connexion.php');
+    exit();
+}
+
 $platManager = new PlatManager();
 $etiquetteManager = new EtiquetteManager();
 $utilisateurManager = new UtilisateurManager();

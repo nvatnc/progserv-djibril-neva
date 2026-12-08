@@ -1,6 +1,12 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
 
+// Déjà connecté ? Pas besoin de créer un compte
+if (isset($_SESSION['user_id'])) {
+    header('Location: profil.php');
+    exit();
+}
+
 $ecoleManager = new EcoleManager();
 $utilisateurManager = new UtilisateurManager();
 $ecoles = $ecoleManager->trouverToutes();
