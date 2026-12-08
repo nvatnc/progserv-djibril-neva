@@ -1,19 +1,25 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
 
+// Page réservée aux personnes connectées
+if (!isset($_SESSION['user_id'])) {
+    header('Location: connexion.php');
+    exit();
+}
+
 $platManager = new PlatManager();
 $etiquetteManager = new EtiquetteManager();
 $ecoleManager = new EcoleManager();
 $utilisateurManager = new UtilisateurManager();
 
-// ----- Les 7 jours de la semaine en cours (onglets) -----
+// ----- Les 7 prochains jours, à partir d'aujourd'hui (onglets) -----
 $nomsDesJours = [$t['lundi'], $t['mardi'], $t['mercredi'], $t['jeudi'], $t['vendredi'], $t['samedi'], $t['dimanche']];
-$lundi = new DateTime('monday this week');
 
 $jours = [];
-foreach ($nomsDesJours as $i => $nom) {
-    $date = (clone $lundi)->modify("+$i day");
-    $jours[] = ['nom' => $nom, 'date' => $date->format('Y-m-d')];
+for ($i = 0; $i < 7; $i++) {
+    $date = new DateTime("+$i day");
+    // format('N') donne le numéro du jour : 1 = lundi ... 7 = dimanche
+    $jours[] = ['nom' => $nomsDesJours[$date->format('N') - 1], 'date' => $date->format('Y-m-d')];
 }
 
 // ----- Le jour choisi (dans l'URL : ?jour=2026-11-04), aujourd'hui par défaut -----

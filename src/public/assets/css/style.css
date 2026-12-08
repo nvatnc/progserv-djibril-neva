@@ -715,3 +715,98 @@ img {
         text-align: center;
     }
 }
+
+/* =========================================================
+   CONNEXION, PROFIL ET "JE DONNE UN PLAT"
+   ========================================================= */
+.entete-prenom {
+    font-weight: 700;
+}
+
+.lien-bas {
+    margin-top: 28px;
+    font-size: 14px;
+}
+
+.lien-bas a {
+    text-decoration: underline;
+}
+
+/* Zone de texte et groupe d'étiquettes du formulaire */
+.champ textarea {
+    padding: 10px 2px;
+    font-family: var(--police);
+    font-size: 15px;
+    color: var(--noir);
+    background: transparent;
+    border: none;
+    border-bottom: var(--bordure);
+    resize: vertical;
+}
+
+.champ textarea:focus {
+    outline: none;
+    border-bottom-width: 2px;
+}
+
+fieldset.champ {
+    border: none;
+}
+
+.liste-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Page profil */
+.profil {
+    max-width: 800px;
+    padding: 20px var(--marge) 80px;
+}
+
+.profil-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 30px;
+    border-bottom: var(--bordure);
+}
+
+.profil-infos .sur-titre {
+    display: inline-block;
+    min-width: 190px;
+}
+
+.profil-entete-plats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0 10px;
+}
+
+.mes-plats {
+    list-style: none;
+}
+
+.mon-plat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: var(--bordure);
+}
+
+.mon-plat-nom {
+    flex: 1;
+    font-weight: 700;
+}
+
+.mon-plat .bouton {
+    padding: 8px 14px;
+    font-size: 11px;
+    font-family: var(--police);
+    cursor: pointer;
+}

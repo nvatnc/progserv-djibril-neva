@@ -1,4 +1,7 @@
 <?php
+// Démarre la session sur toutes les pages : $_SESSION est ainsi toujours disponible
+session_start();
+
 
 // Charge automatiquement les classes : « new PlatManager() » charge classes/PlatManager.php
 spl_autoload_register(function ($classe) {

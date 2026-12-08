@@ -35,9 +35,16 @@ $t = $t ?? [];
             <a href="/plats.php" class="<?= $pageActive === 'plats' ? 'actif' : '' ?>"><?= $t['menu_plats'] ?></a>
             <a href="/profil.php" class="<?= $pageActive === 'profil' ? 'actif' : '' ?>"><?= $t['menu_profil'] ?></a>
             <span class="entete-compte">
-                <a href="/connexion.php" class="<?= $pageActive === 'connexion' ? 'actif' : '' ?>"><?= $t['menu_connexion'] ?></a>
-                <span class="entete-barre">/</span>
-                <a href="/inscription.php" class="<?= $pageActive === 'inscription' ? 'actif' : '' ?>"><?= $t['menu_inscription'] ?></a>
+                <?php if (isset($_SESSION['user_id'])) { ?>
+                    <!-- Connecté : on affiche le prénom et le lien de déconnexion -->
+                    <span class="entete-prenom"><?= htmlspecialchars($_SESSION['prenom']) ?></span>
+                    <span class="entete-barre">/</span>
+                    <a href="/deconnexion.php"><?= $t['menu_deconnexion'] ?></a>
+                <?php } else { ?>
+                    <a href="/connexion.php" class="<?= $pageActive === 'connexion' ? 'actif' : '' ?>"><?= $t['menu_connexion'] ?></a>
+                    <span class="entete-barre">/</span>
+                    <a href="/inscription.php" class="<?= $pageActive === 'inscription' ? 'actif' : '' ?>"><?= $t['menu_inscription'] ?></a>
+                <?php } ?>
             </span>
 
             <!-- Choix de la langue -->
