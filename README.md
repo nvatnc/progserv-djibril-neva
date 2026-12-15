@@ -208,15 +208,16 @@ L'application est déployée sur <https://tastyhome.bikenb.ch/>.
 | 1 | Cahier des charges | ✅ |
 | 2 | Maquette (Figma) | ✅ |
 | 3 | MCD, MLD et MPD | ✅ |
-| 4 | Déploiement sur Infomaniak | ✅ | 
+| 4 | Déploiement sur Infomaniak | ✅ |
 | 5 | Programmation orientée objet | ✅ |
 | 6 | Sécurité (injection SQL, XSS) | ✅ |
-| 7 | Gestion multilingue (i18n) | ✅ | 
-| 8 | Sessions, authentification et autorisation | ⏳ à venir |
-| 9 | Envoi d'e-mails | ⏳ à venir |
+| 7 | Gestion multilingue (i18n) | ✅ |
+| 8 | Sessions, authentification et autorisation | ✅ |
+| 9 | Envoi d'e-mails | ✅ |
 
 ## Utilisation de l'IA
 
 - Mise en page du cahier des charges
+- Aide sur l'avancement du projet : éclaircissement des différents sujets
 - Aide à la maquette
 - Aide sur l'ensemble du projet notamment à la mise en place de la structure POO, de la sécurité, de la gestion multilingue et des pages (Claude). Le code a ensuite été relu afin d'être adapté au cours et testé par l'équipe
