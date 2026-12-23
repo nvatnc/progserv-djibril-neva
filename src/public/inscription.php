@@ -13,7 +13,12 @@ $utilisateurManager = new UtilisateurManager();
 $ecoles = $ecoleManager->trouverToutes();
 
 // Seules les adresses e-mail de ces écoles sont acceptées
-$domainesAutorises = ["heig-vd.ch", "epfl.ch", "unil.ch"];
+// Chaque nom de domaine est associé au nom de son école (comme dans la table ecoles)
+$domainesAutorises = [
+    "heig-vd.ch" => "HEIG-VD",
+    "epfl.ch" => "EPFL",
+    "unil.ch" => "UNIL",
+];
 
 // Valeurs du formulaire (vides au départ)
 $prenom = "";
@@ -54,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $morceaux = explode("@", $email);
         $domaine = $morceaux[1];
 
-        if (!in_array($domaine, $domainesAutorises)) {
+        if (!array_key_exists($domaine, $domainesAutorises)) {
             $erreurs[] = $t['erreur_email_ecole'];
         } elseif ($utilisateurManager->trouverParEmail($email) !== null) {
             $erreurs[] = $t['erreur_email_existe'];
@@ -67,8 +72,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $erreurs[] = $t['erreur_telephone_existe'];
     }
 
-    if ($ecoleManager->trouverParId($idEcole) === null) {
+    $ecole = $ecoleManager->trouverParId($idEcole);
+
+    if ($ecole === null) {
         $erreurs[] = $t['erreur_ecole'];
+    } elseif (isset($domaine) && array_key_exists($domaine, $domainesAutorises) && $ecole->getNom() != $domainesAutorises[$domaine]) {
+        // L'école choisie doit être celle de l'adresse e-mail (ex. @heig-vd.ch → HEIG-VD)
+        $erreurs[] = $t['erreur_ecole_email'];
     }
 
     if (strlen($motDePasse) < 8) {

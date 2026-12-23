@@ -61,6 +61,7 @@ $translations = [
         'erreur_telephone' => 'Le numéro WhatsApp est obligatoire.',
         'erreur_telephone_existe' => 'Ce numéro de téléphone est déjà utilisé.',
         'erreur_ecole' => 'Choisis ton école.',
+        'erreur_ecole_email' => "L'école choisie ne correspond pas à ton adresse e-mail (ex. @heig-vd.ch → HEIG-VD).",
         'erreur_mot_de_passe' => 'Le mot de passe doit contenir au moins 8 caractères.',
         'erreur_confirmation' => 'Les deux mots de passe ne sont pas identiques.',
 
@@ -208,6 +209,7 @@ $translations = [
         'erreur_telephone' => 'The WhatsApp number is required.',
         'erreur_telephone_existe' => 'This phone number is already used.',
         'erreur_ecole' => 'Choose your school.',
+        'erreur_ecole_email' => 'The selected school does not match your e-mail address (e.g. @heig-vd.ch → HEIG-VD).',
         'erreur_mot_de_passe' => 'The password must contain at least 8 characters.',
         'erreur_confirmation' => 'The two passwords do not match.',
 
