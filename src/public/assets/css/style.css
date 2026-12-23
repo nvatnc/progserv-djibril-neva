@@ -110,6 +110,12 @@ img {
     color: var(--gris-clair);
 }
 
+/* Menu burger : caché sur ordinateur, il n'apparaît que sur téléphone (voir en bas) */
+.menu-case,
+.menu-burger {
+    display: none;
+}
+
 /* Choix de la langue (FR / EN) */
 .langues {
     display: flex;
@@ -952,25 +958,71 @@ img {
         --marge: 24px;
     }
 
-    /* En-tête : le logo (et FR / EN) en haut, le menu sur la ligne du dessous */
+    /* En-tête : le logo à gauche, le bouton burger à droite */
     .entete {
-        position: relative;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 0;
         padding: 12px var(--marge);
     }
 
-    .entete-menu {
-        flex-wrap: wrap;
-        gap: 12px 20px;
-        width: 100%;
+    .menu-burger {
+        display: block;
+        padding: 4px 8px;
+        font-size: 26px;
+        line-height: 1;
+        border: var(--bordure);
+        cursor: pointer;
+        user-select: none;
     }
 
-    /* FR / EN en haut à droite, sur la même ligne que le logo */
+    .menu-burger-fermer {
+        display: none;
+    }
+
+    /* Le menu est caché… */
+    .entete-menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        margin-top: 12px;
+        border-top: var(--bordure);
+    }
+
+    /* … et s'affiche quand la case est cochée (clic sur le burger) */
+    .menu-case:checked ~ .entete-menu {
+        display: flex;
+    }
+
+    .menu-case:checked + .menu-burger .menu-burger-ouvrir {
+        display: none;
+    }
+
+    .menu-case:checked + .menu-burger .menu-burger-fermer {
+        display: inline;
+    }
+
+    /* Une ligne par lien, faciles à toucher */
+    .entete-menu > a,
+    .entete-compte {
+        padding: 16px 0;
+        font-size: 13px;
+        border-bottom: var(--bordure-legere);
+    }
+
+    .entete-compte a,
+    .entete-prenom {
+        font-size: 13px;
+    }
+
     .langues {
-        position: absolute;
-        top: 16px;
-        right: var(--marge);
+        padding: 16px 0 4px;
+    }
+
+    .langues button {
+        padding: 8px 14px;
+        font-size: 12px;
     }
 
     .accueil {
@@ -1021,16 +1073,6 @@ img {
 
     .entete-logo img {
         height: 32px;
-    }
-
-    .entete-menu {
-        gap: 10px 14px;
-    }
-
-    .entete-menu a,
-    .entete-prenom {
-        font-size: 11px;
-        letter-spacing: 0.06em;
     }
 
     .page-titre {

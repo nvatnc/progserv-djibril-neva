@@ -34,6 +34,13 @@ $t = $t ?? [];
             <img src="/assets/img/logo.png" alt="Tasty Home">
         </a>
 
+        <!-- Menu burger (téléphone) : une case à cocher cachée ouvre / ferme le menu, sans JavaScript -->
+        <input type="checkbox" id="menu-ouvert" class="menu-case">
+        <label for="menu-ouvert" class="menu-burger" aria-label="Menu">
+            <span class="menu-burger-ouvrir">☰</span>
+            <span class="menu-burger-fermer">✕</span>
+        </label>
+
         <nav class="entete-menu">
             <a href="/plats.php" class="<?= $pageActive === 'plats' ? 'actif' : '' ?>"><?= $t['menu_plats'] ?></a>
             <a href="/profil.php" class="<?= $pageActive === 'profil' ? 'actif' : '' ?>"><?= $t['menu_profil'] ?></a>
