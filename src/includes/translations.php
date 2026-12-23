@@ -64,6 +64,13 @@ $translations = [
         'erreur_mot_de_passe' => 'Le mot de passe doit contenir au moins 8 caractères.',
         'erreur_confirmation' => 'Les deux mots de passe ne sont pas identiques.',
 
+        // E-mail de bienvenue
+        'email_bienvenue_envoye' => 'Un e-mail de bienvenue a été envoyé à ton adresse.',
+        'email_bienvenue_sujet' => 'Bienvenue sur Tasty Home !',
+        'email_bienvenue_titre' => 'Bienvenue sur Tasty Home,',
+        'email_bienvenue_texte' => 'Ton compte a bien été créé. Tu peux maintenant te connecter pour découvrir les plats disponibles ou donner les tiens.',
+        'email_bienvenue_signature' => "À bientôt, l'équipe Tasty Home",
+
         // Page de détail d'un plat
         'retour_plats' => '← Retour aux plats',
         'plat_introuvable' => "Ce plat n'existe pas.",
@@ -194,6 +201,13 @@ $translations = [
         'erreur_ecole' => 'Choose your school.',
         'erreur_mot_de_passe' => 'The password must contain at least 8 characters.',
         'erreur_confirmation' => 'The two passwords do not match.',
+
+        // Welcome e-mail
+        'email_bienvenue_envoye' => 'A welcome e-mail has been sent to your address.',
+        'email_bienvenue_sujet' => 'Welcome to Tasty Home!',
+        'email_bienvenue_titre' => 'Welcome to Tasty Home,',
+        'email_bienvenue_texte' => 'Your account has been created. You can now log in to discover the available dishes or share your own.',
+        'email_bienvenue_signature' => 'See you soon, the Tasty Home team',
 
         // Page de détail d'un plat
         'retour_plats' => '← Back to dishes',

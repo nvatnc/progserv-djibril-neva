@@ -5,7 +5,10 @@ session_start();
 
 // Charge automatiquement les classes : « new PlatManager() » charge classes/PlatManager.php
 spl_autoload_register(function ($classe) {
-    require __DIR__ . '/../classes/' . $classe . '.php';
+    // Les « \ » des namespaces deviennent des « / » :
+    // « PHPMailer\PHPMailer\PHPMailer » charge classes/PHPMailer/PHPMailer/PHPMailer.php
+    $fichier = str_replace('\\', '/', $classe);
+    require __DIR__ . '/../classes/' . $fichier . '.php';
 });
 
 // ----- Gestion multilingue (i18n) -----

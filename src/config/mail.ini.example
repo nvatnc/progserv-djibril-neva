@@ -1,0 +1,19 @@
+; Configuration de l'envoi d'e-mails (copier ce fichier en mail.ini)
+
+; ----- Développement local : Mailpit (voir http://localhost:8025) -----
+host = "mailpit"
+port = 1025
+authentication = false
+username = ""
+password = ""
+from_email = "no-reply@mailpit.localhost"
+from_name = "Tasty Home"
+
+; ----- Production : Infomaniak (remplacer les valeurs ci-dessus par celles-ci) -----
+; host = "mail.infomaniak.com"
+; port = 465
+; authentication = true
+; username = "no-reply@bikenb.ch"
+; password = "le-mot-de-passe-de-l-adresse"
+; from_email = "no-reply@bikenb.ch"
+; from_name = "Tasty Home"
