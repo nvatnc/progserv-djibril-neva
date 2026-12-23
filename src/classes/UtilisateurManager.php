@@ -50,6 +50,23 @@ class UtilisateurManager extends Manager
         return (int) $this->pdo->lastInsertId();
     }
 
+    public function modifier(Utilisateur $utilisateur): void
+    {
+        $sql = "UPDATE utilisateurs
+                SET prenom = :prenom,
+                    nom = :nom,
+                    photo_de_profil = :photo_de_profil,
+                    numero_de_telephone = :numero_de_telephone
+                WHERE id = :id";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':prenom', $utilisateur->getPrenom());
+        $stmt->bindValue(':nom', $utilisateur->getNom());
+        $stmt->bindValue(':photo_de_profil', $utilisateur->getPhotoDeProfil());
+        $stmt->bindValue(':numero_de_telephone', $utilisateur->getNumeroDeTelephone());
+        $stmt->bindValue(':id', $utilisateur->getId());
+        $stmt->execute();
+    }
+
     private function creerUtilisateur($row): ?Utilisateur
     {
         if (!$row) {

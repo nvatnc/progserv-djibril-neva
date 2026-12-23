@@ -817,3 +817,37 @@ fieldset.champ {
     flex-wrap: wrap;
     gap: 12px;
 }
+
+/* Photo de profil en haut du profil */
+.profil-haut {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.avatar-grand {
+    width: 90px;
+    height: 90px;
+    font-size: 32px;
+}
+
+/* Photo actuelle d'un plat dans le formulaire de modification */
+.photo-actuelle {
+    width: 160px;
+    height: 120px;
+    object-fit: cover;
+    border: var(--bordure);
+}
+
+/* Champ pour choisir une photo */
+.champ input[type="file"] {
+    border-bottom: none;
+    font-size: 14px;
+}
+
+/* Petite phrase d'information dans un formulaire */
+.info {
+    font-size: 13px;
+    color: var(--gris);
+}

@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
+require __DIR__ . '/../includes/photos.php';
 
 // Page réservée aux personnes connectées
 if (!isset($_SESSION['user_id'])) {
@@ -30,6 +31,9 @@ if (!$plat->appartientA($_SESSION['user_id']) && !$estAdmin) {
     http_response_code(403);
     exit();
 }
+
+// On supprime aussi la photo du plat sur le serveur
+supprimerPhoto($plat->getPhoto());
 
 $platManager->supprimer($plat->getId());
 

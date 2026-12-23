@@ -24,7 +24,12 @@ if (isset($_GET["message"]) && $_GET["message"] == "ajoute") {
     $message = $t['plat_supprime'];
 } elseif (isset($_GET["message"]) && $_GET["message"] == "modifie") {
     $message = $t['plat_modifie'];
+} elseif (isset($_GET["message"]) && $_GET["message"] == "profil") {
+    $message = $t['profil_modifie'];
 }
+
+// On affiche la photo de profil seulement si elle existe vraiment sur le serveur
+$photoExiste = file_exists(__DIR__ . "/" . $utilisateur->getPhotoDeProfil());
 
 $titre = $t['profil_onglet'] . " – Tasty Home";
 $pageActive = "profil";
@@ -42,6 +47,15 @@ require __DIR__ . '/../includes/header.php';
 
             <!-- Mes informations -->
             <div class="profil-infos">
+                <div class="profil-haut">
+                    <?php if ($photoExiste) { ?>
+                        <img class="avatar avatar-grand" src="/<?= htmlspecialchars($utilisateur->getPhotoDeProfil()) ?>" alt="<?= htmlspecialchars($utilisateur->getPrenom()) ?>">
+                    <?php } else { ?>
+                        <span class="avatar avatar-grand avatar-vide"><?= htmlspecialchars(mb_substr($utilisateur->getPrenom(), 0, 1)) ?></span>
+                    <?php } ?>
+                    <a href="profil-modifier.php" class="bouton bouton-contour"><?= $t['bouton_modifier_profil'] ?></a>
+                </div>
+
                 <p><span class="sur-titre"><?= $t['profil_nom'] ?></span> <?= htmlspecialchars($utilisateur->getPrenom() . ' ' . $utilisateur->getNom()) ?></p>
                 <p><span class="sur-titre"><?= $t['profil_email'] ?></span> <?= htmlspecialchars($utilisateur->getEmail()) ?></p>
                 <p><span class="sur-titre"><?= $t['profil_telephone'] ?></span> <?= htmlspecialchars($utilisateur->getNumeroDeTelephone()) ?></p>
