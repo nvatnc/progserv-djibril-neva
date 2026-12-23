@@ -115,6 +115,15 @@ $translations = [
         'bouton_supprimer' => 'Supprimer',
         'plat_ajoute' => 'Ton plat a bien été publié.',
         'plat_supprime' => 'Ton plat a bien été supprimé.',
+        'plat_modifie' => 'Ton plat a bien été modifié.',
+        'bouton_modifier' => 'Modifier',
+
+        // Page "Modifier un plat"
+        'modifier_onglet' => 'Modifier un plat',
+        'modifier_titre_1' => 'Modifier',
+        'modifier_titre_2' => 'mon plat',
+        'bouton_enregistrer' => 'Enregistrer les modifications →',
+        'bouton_annuler' => 'Annuler',
 
         // Page "Je donne un plat"
         'ajout_onglet' => 'Je donne un plat',
@@ -253,6 +262,15 @@ $translations = [
         'bouton_supprimer' => 'Delete',
         'plat_ajoute' => 'Your dish has been published.',
         'plat_supprime' => 'Your dish has been deleted.',
+        'plat_modifie' => 'Your dish has been updated.',
+        'bouton_modifier' => 'Edit',
+
+        // "Edit a dish" page
+        'modifier_onglet' => 'Edit a dish',
+        'modifier_titre_1' => 'Edit',
+        'modifier_titre_2' => 'my dish',
+        'bouton_enregistrer' => 'Save changes →',
+        'bouton_annuler' => 'Cancel',
 
         // "I give a dish" page
         'ajout_onglet' => 'I give a dish',
