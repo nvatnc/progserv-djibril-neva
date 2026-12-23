@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
+require __DIR__ . '/../includes/mail.php';
 
 // Déjà connecté ? Pas besoin de créer un compte
 if (isset($_SESSION['user_id'])) {
@@ -23,6 +24,7 @@ $idEcole = 0;
 
 $erreurs = [];
 $compteCree = false;
+$emailEnvoye = false;
 
 // Gère la soumission du formulaire
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -93,6 +95,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $utilisateurManager->ajouter($utilisateur);
 
         $compteCree = true;
+
+        // On envoie un e-mail de bienvenue (le compte est créé même si l'envoi échoue)
+        $sujet = $t['email_bienvenue_sujet'];
+        $corpsHtml = "<h1>" . $t['email_bienvenue_titre'] . " " . htmlspecialchars($prenom) . " !</h1>"
+            . "<p>" . $t['email_bienvenue_texte'] . "</p>"
+            . "<p>" . $t['email_bienvenue_signature'] . "</p>";
+        $corpsTexte = $t['email_bienvenue_titre'] . " " . $prenom . " !\n\n"
+            . $t['email_bienvenue_texte'] . "\n\n"
+            . $t['email_bienvenue_signature'];
+
+        $emailEnvoye = envoyerEmail($email, $prenom . " " . $nom, $sujet, $corpsHtml, $corpsTexte);
     }
 }
 
@@ -108,7 +121,12 @@ require __DIR__ . '/../includes/header.php';
 
             <?php if ($compteCree) { ?>
 
-                <p class="message"><?= $t['compte_cree'] ?> <?= htmlspecialchars($prenom) ?> !</p>
+                <p class="message">
+                    <?= $t['compte_cree'] ?> <?= htmlspecialchars($prenom) ?> !
+                    <?php if ($emailEnvoye) { ?>
+                        <br><?= $t['email_bienvenue_envoye'] ?>
+                    <?php } ?>
+                </p>
                 <a href="connexion.php" class="bouton bouton-plein"><?= $t['bouton_me_connecter'] ?></a>
 
             <?php } else { ?>
