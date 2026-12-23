@@ -810,3 +810,10 @@ fieldset.champ {
     font-family: var(--police);
     cursor: pointer;
 }
+
+/* Boutons côte à côte en bas d'un formulaire (Enregistrer / Annuler) */
+.boutons-formulaire {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}

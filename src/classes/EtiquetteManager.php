@@ -37,6 +37,14 @@ class EtiquetteManager extends Manager
         $stmt->execute();
     }
 
+    public function supprimerDuPlat(int $id_plat): void
+    {
+        $sql = "DELETE FROM plats_etiquettes WHERE id_plat = :id_plat";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':id_plat', $id_plat);
+        $stmt->execute();
+    }
+
     private function creerEtiquettes(array $rows): array
     {
         $etiquettes = [];

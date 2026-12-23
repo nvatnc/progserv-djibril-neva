@@ -16,12 +16,14 @@ $utilisateur = $utilisateurManager->trouverParId($_SESSION['user_id']);
 $ecole = $ecoleManager->trouverParId($utilisateur->getIdEcole());
 $mesPlats = $platManager->trouverParUtilisateur($utilisateur->getId());
 
-// Message après un ajout ou une suppression (ex. profil.php?message=ajoute)
+// Message après un ajout, une modification ou une suppression (ex. profil.php?message=ajoute)
 $message = "";
 if (isset($_GET["message"]) && $_GET["message"] == "ajoute") {
     $message = $t['plat_ajoute'];
 } elseif (isset($_GET["message"]) && $_GET["message"] == "supprime") {
     $message = $t['plat_supprime'];
+} elseif (isset($_GET["message"]) && $_GET["message"] == "modifie") {
+    $message = $t['plat_modifie'];
 }
 
 $titre = $t['profil_onglet'] . " – Tasty Home";
@@ -62,6 +64,9 @@ require __DIR__ . '/../includes/header.php';
                             <span class="carte-meta">
                                 <?= date('d.m.Y', strtotime($plat->getDateDeDisponibilite())) ?> · <?= $plat->getNombreDePortion() ?> <?= $t['portions'] ?>
                             </span>
+
+                            <!-- Modification : lien vers le formulaire pré-rempli -->
+                            <a href="plat-modifier.php?id=<?= $plat->getId() ?>" class="bouton bouton-contour"><?= $t['bouton_modifier'] ?></a>
 
                             <!-- Suppression : formulaire POST avec l'id du plat -->
                             <form action="plat-supprimer.php" method="POST">
