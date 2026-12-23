@@ -14,3 +14,7 @@ Thumbs.db
 [Dd]esktop.ini
 src/config/database.ini
 src/config/mail.ini
+
+# Photos envoyées par les utilisateurs (plats et profils)
+src/public/assets/img/plats/
+src/public/assets/img/profils/

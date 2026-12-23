@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
+require __DIR__ . '/../includes/photos.php';
 
 // Page réservée aux personnes connectées
 if (!isset($_SESSION['user_id'])) {
@@ -70,9 +71,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
+    // La photo est facultative : on la vérifie seulement si un fichier a été choisi
+    if (photoChoisie("photo")) {
+        $erreurPhoto = verifierPhoto("photo");
+        if ($erreurPhoto != "") {
+            $erreurs[] = $t[$erreurPhoto];
+        }
+    }
+
     // S'il n'y a aucune erreur, on enregistre le plat au nom de l'utilisateur connecté
     if (empty($erreurs)) {
-        $plat = new Plat(null, $nomDuPlat, $description, null, $portions, $jour, $_SESSION['user_id']);
+        // Pas de photo par défaut, sinon on enregistre celle envoyée
+        $photo = null;
+        if (photoChoisie("photo")) {
+            $photo = enregistrerPhoto("photo", "plats");
+        }
+
+        $plat = new Plat(null, $nomDuPlat, $description, $photo, $portions, $jour, $_SESSION['user_id']);
         $idPlat = $platManager->ajouter($plat);
 
         foreach ($idsEtiquettes as $idEtiquette) {
@@ -102,7 +117,8 @@ require __DIR__ . '/../includes/header.php';
                 </ul>
             <?php } ?>
 
-            <form action="plat-ajout.php" method="POST">
+            <!-- enctype="multipart/form-data" est obligatoire pour envoyer un fichier -->
+            <form action="plat-ajout.php" method="POST" enctype="multipart/form-data">
 
                 <div class="champ">
                     <label for="nom_du_plat"><?= $t['champ_nom_plat'] ?></label>
@@ -112,6 +128,11 @@ require __DIR__ . '/../includes/header.php';
                 <div class="champ">
                     <label for="description"><?= $t['champ_description'] ?></label>
                     <textarea id="description" name="description" rows="4" required><?= htmlspecialchars($description) ?></textarea>
+                </div>
+
+                <div class="champ">
+                    <label for="photo"><?= $t['champ_photo'] ?></label>
+                    <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp">
                 </div>
 
                 <div class="champ">

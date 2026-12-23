@@ -126,6 +126,21 @@ $translations = [
         'bouton_enregistrer' => 'Enregistrer les modifications →',
         'bouton_annuler' => 'Annuler',
 
+        // Photos
+        'champ_photo' => 'Photo du plat (facultatif, 2 Mo max.)',
+        'champ_photo_remplacer' => 'Nouvelle photo (facultatif, remplace l\'ancienne)',
+        'erreur_photo_taille' => "La photo n'a pas pu être envoyée (2 Mo maximum).",
+        'erreur_photo_type' => 'La photo doit être une image JPG, PNG ou WEBP.',
+
+        // Page "Modifier mon profil"
+        'bouton_modifier_profil' => 'Modifier mon profil',
+        'profil_modifier_onglet' => 'Modifier mon profil',
+        'profil_modifier_titre_1' => 'Modifier',
+        'profil_modifier_titre_2' => 'mon profil',
+        'champ_photo_profil' => 'Photo de profil (facultatif, 2 Mo max.)',
+        'profil_email_info' => "L'e-mail et l'école ne peuvent pas être modifiés.",
+        'profil_modifie' => 'Ton profil a bien été modifié.',
+
         // Page "Je donne un plat"
         'ajout_onglet' => 'Je donne un plat',
         'ajout_titre_1' => 'Je donne',
@@ -273,6 +288,21 @@ $translations = [
         'modifier_titre_2' => 'my dish',
         'bouton_enregistrer' => 'Save changes →',
         'bouton_annuler' => 'Cancel',
+
+        // Photos
+        'champ_photo' => 'Dish photo (optional, 2 MB max.)',
+        'champ_photo_remplacer' => 'New photo (optional, replaces the old one)',
+        'erreur_photo_taille' => 'The photo could not be uploaded (2 MB maximum).',
+        'erreur_photo_type' => 'The photo must be a JPG, PNG or WEBP image.',
+
+        // "Edit my profile" page
+        'bouton_modifier_profil' => 'Edit my profile',
+        'profil_modifier_onglet' => 'Edit my profile',
+        'profil_modifier_titre_1' => 'Edit',
+        'profil_modifier_titre_2' => 'my profile',
+        'champ_photo_profil' => 'Profile photo (optional, 2 MB max.)',
+        'profil_email_info' => 'The e-mail and the school cannot be changed.',
+        'profil_modifie' => 'Your profile has been updated.',
 
         // "I give a dish" page
         'ajout_onglet' => 'I give a dish',

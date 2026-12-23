@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/bootstrap.php';
+require __DIR__ . '/../includes/photos.php';
 
 // Page réservée aux personnes connectées
 if (!isset($_SESSION['user_id'])) {
@@ -104,10 +105,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
+    // Nouvelle photo facultative : on la vérifie seulement si un fichier a été choisi
+    if (photoChoisie("photo")) {
+        $erreurPhoto = verifierPhoto("photo");
+        if ($erreurPhoto != "") {
+            $erreurs[] = $t[$erreurPhoto];
+        }
+    }
+
     // S'il n'y a aucune erreur, on enregistre les modifications
     if (empty($erreurs)) {
-        // Même id, même photo et même propriétaire : seules les infos du formulaire changent
-        $platModifie = new Plat($plat->getId(), $nomDuPlat, $description, $plat->getPhoto(), $portions, $jour, $plat->getIdUtilisateur());
+        // On garde l'ancienne photo, sauf si une nouvelle a été envoyée
+        $photo = $plat->getPhoto();
+        if (photoChoisie("photo")) {
+            $photo = enregistrerPhoto("photo", "plats");
+            supprimerPhoto($plat->getPhoto());
+        }
+
+        // Même id et même propriétaire : seules les infos du formulaire changent
+        $platModifie = new Plat($plat->getId(), $nomDuPlat, $description, $photo, $portions, $jour, $plat->getIdUtilisateur());
         $platManager->modifier($platModifie);
 
         // Les étiquettes : on enlève les anciennes, puis on ajoute celles cochées
@@ -120,6 +136,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 }
+
+// On affiche la photo actuelle seulement si elle existe vraiment sur le serveur
+$photoExiste = $plat->getPhoto() !== null && file_exists(__DIR__ . "/" . $plat->getPhoto());
 
 $titre = $t['modifier_onglet'] . " – Tasty Home";
 $pageActive = "profil";
@@ -139,7 +158,8 @@ require __DIR__ . '/../includes/header.php';
                 </ul>
             <?php } ?>
 
-            <form action="plat-modifier.php" method="POST">
+            <!-- enctype="multipart/form-data" est obligatoire pour envoyer un fichier -->
+            <form action="plat-modifier.php" method="POST" enctype="multipart/form-data">
 
                 <!-- L'id du plat à modifier (caché) -->
                 <input type="hidden" name="id" value="<?= $plat->getId() ?>">
@@ -152,6 +172,14 @@ require __DIR__ . '/../includes/header.php';
                 <div class="champ">
                     <label for="description"><?= $t['champ_description'] ?></label>
                     <textarea id="description" name="description" rows="4" required><?= htmlspecialchars($description) ?></textarea>
+                </div>
+
+                <div class="champ">
+                    <label for="photo"><?= $t['champ_photo_remplacer'] ?></label>
+                    <?php if ($photoExiste) { ?>
+                        <img class="photo-actuelle" src="/<?= htmlspecialchars($plat->getPhoto()) ?>" alt="<?= htmlspecialchars($plat->getNom()) ?>">
+                    <?php } ?>
+                    <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp">
                 </div>
 
                 <div class="champ">
