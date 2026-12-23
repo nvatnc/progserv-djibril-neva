@@ -28,6 +28,12 @@ if (isset($_GET["message"]) && $_GET["message"] == "ajoute") {
     $message = $t['profil_modifie'];
 }
 
+// Nombre total de portions données (la somme des portions de tous mes plats)
+$portionsDonnees = 0;
+foreach ($mesPlats as $plat) {
+    $portionsDonnees = $portionsDonnees + $plat->getNombreDePortion();
+}
+
 // On affiche la photo de profil seulement si elle existe vraiment sur le serveur
 $photoExiste = file_exists(__DIR__ . "/" . $utilisateur->getPhotoDeProfil());
 
@@ -37,62 +43,90 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
     <main>
-        <h1 class="page-titre"><?= $t['profil_bonjour'] ?><br><span class="rouge"><?= htmlspecialchars($utilisateur->getPrenom()) ?></span></h1>
-
-        <section class="profil">
-
-            <?php if ($message != "") { ?>
-                <p class="message"><?= $message ?></p>
-            <?php } ?>
-
-            <!-- Mes informations -->
-            <div class="profil-infos">
-                <div class="profil-haut">
-                    <?php if ($photoExiste) { ?>
-                        <img class="avatar avatar-grand" src="/<?= htmlspecialchars($utilisateur->getPhotoDeProfil()) ?>" alt="<?= htmlspecialchars($utilisateur->getPrenom()) ?>">
-                    <?php } else { ?>
-                        <span class="avatar avatar-grand avatar-vide"><?= htmlspecialchars(mb_substr($utilisateur->getPrenom(), 0, 1)) ?></span>
-                    <?php } ?>
-                    <a href="profil-modifier.php" class="bouton bouton-contour"><?= $t['bouton_modifier_profil'] ?></a>
-                </div>
-
-                <p><span class="sur-titre"><?= $t['profil_nom'] ?></span> <?= htmlspecialchars($utilisateur->getPrenom() . ' ' . $utilisateur->getNom()) ?></p>
-                <p><span class="sur-titre"><?= $t['profil_email'] ?></span> <?= htmlspecialchars($utilisateur->getEmail()) ?></p>
-                <p><span class="sur-titre"><?= $t['profil_telephone'] ?></span> <?= htmlspecialchars($utilisateur->getNumeroDeTelephone()) ?></p>
-                <p><span class="sur-titre"><?= $t['profil_ecole'] ?></span> <?= htmlspecialchars($ecole->getNom()) ?></p>
-            </div>
-
-            <!-- Mes plats -->
-            <div class="profil-entete-plats">
-                <h2><?= $t['profil_mes_plats'] ?> (<?= count($mesPlats) ?>)</h2>
-                <a href="plat-ajout.php" class="bouton bouton-plein"><?= $t['bouton_publier_plat'] ?></a>
-            </div>
-
-            <?php if (empty($mesPlats)) { ?>
-                <p class="aucun-plat"><?= $t['profil_aucun_plat'] ?></p>
+        <!-- Bandeau noir : photo, école, nom -->
+        <section class="profil-banniere">
+            <?php if ($photoExiste) { ?>
+                <img class="avatar avatar-grand" src="/<?= htmlspecialchars($utilisateur->getPhotoDeProfil()) ?>" alt="<?= htmlspecialchars($utilisateur->getPrenom()) ?>">
             <?php } else { ?>
-                <ul class="mes-plats">
-                    <?php foreach ($mesPlats as $plat) { ?>
-                        <li class="mon-plat">
-                            <a href="plat.php?id=<?= $plat->getId() ?>" class="mon-plat-nom"><?= htmlspecialchars($plat->getNom()) ?></a>
-                            <span class="carte-meta">
-                                <?= date('d.m.Y', strtotime($plat->getDateDeDisponibilite())) ?> · <?= $plat->getNombreDePortion() ?> <?= $t['portions'] ?>
-                            </span>
-
-                            <!-- Modification : lien vers le formulaire pré-rempli -->
-                            <a href="plat-modifier.php?id=<?= $plat->getId() ?>" class="bouton bouton-contour"><?= $t['bouton_modifier'] ?></a>
-
-                            <!-- Suppression : formulaire POST avec l'id du plat -->
-                            <form action="plat-supprimer.php" method="POST">
-                                <input type="hidden" name="id" value="<?= $plat->getId() ?>">
-                                <button type="submit" class="bouton bouton-contour"><?= $t['bouton_supprimer'] ?></button>
-                            </form>
-                        </li>
-                    <?php } ?>
-                </ul>
+                <span class="avatar avatar-grand avatar-vide"><?= htmlspecialchars(mb_substr($utilisateur->getPrenom(), 0, 1)) ?></span>
             <?php } ?>
 
+            <div class="profil-identite">
+                <p class="sur-titre"><?= htmlspecialchars($ecole->getNom()) ?></p>
+                <h1 class="profil-nom"><?= htmlspecialchars($utilisateur->getNomAffiche()) ?></h1>
+                <p class="profil-contact">
+                    <?= htmlspecialchars($utilisateur->getEmail()) ?> · <?= $t['profil_telephone'] ?> <?= htmlspecialchars($utilisateur->getNumeroDeTelephone()) ?>
+                </p>
+            </div>
+
+            <a href="profil-modifier.php" class="bouton bouton-contour"><?= $t['bouton_modifier_profil'] ?></a>
         </section>
+
+        <!-- Les 3 chiffres -->
+        <section class="profil-stats">
+            <div class="profil-stat">
+                <p class="profil-stat-valeur"><?= count($mesPlats) ?></p>
+                <p class="sur-titre"><?= $t['profil_stat_plats'] ?></p>
+            </div>
+            <div class="profil-stat">
+                <p class="profil-stat-valeur"><?= $portionsDonnees ?></p>
+                <p class="sur-titre"><?= $t['profil_stat_portions'] ?></p>
+            </div>
+            <div class="profil-stat">
+                <p class="profil-stat-valeur"><?= htmlspecialchars($ecole->getNom()) ?></p>
+                <p class="sur-titre"><?= $t['profil_ecole'] ?></p>
+            </div>
+        </section>
+
+        <?php if ($message != "") { ?>
+            <div class="profil-message">
+                <p class="message"><?= $message ?></p>
+            </div>
+        <?php } ?>
+
+        <!-- Mes plats -->
+        <div class="profil-entete-plats">
+            <h2 class="profil-titre-plats"><?= $t['profil_mes_plats'] ?></h2>
+            <a href="plat-ajout.php" class="bouton bouton-plein"><?= $t['bouton_publier_plat'] ?></a>
+        </div>
+
+        <?php if (empty($mesPlats)) { ?>
+            <p class="aucun-plat"><?= $t['profil_aucun_plat'] ?></p>
+        <?php } else { ?>
+            <div class="grille-plats">
+                <?php foreach ($mesPlats as $plat) {
+                    $photoPlatExiste = $plat->getPhoto() !== null && file_exists(__DIR__ . '/' . $plat->getPhoto());
+                ?>
+                    <article class="carte-plat">
+                        <a href="plat.php?id=<?= $plat->getId() ?>">
+                            <?php if ($photoPlatExiste) { ?>
+                                <img class="carte-photo" src="/<?= htmlspecialchars($plat->getPhoto()) ?>" alt="<?= htmlspecialchars($plat->getNom()) ?>">
+                            <?php } else { ?>
+                                <div class="carte-photo carte-photo-vide"></div>
+                            <?php } ?>
+                        </a>
+
+                        <div class="carte-infos">
+                            <a href="plat.php?id=<?= $plat->getId() ?>" class="carte-nom"><?= htmlspecialchars($plat->getNom()) ?></a>
+                            <p class="carte-meta">
+                                <?= date('d.m.Y', strtotime($plat->getDateDeDisponibilite())) ?> · <?= $plat->getNombreDePortion() ?> <?= $t['portions'] ?>
+                            </p>
+
+                            <div class="carte-actions">
+                                <!-- Modification : lien vers le formulaire pré-rempli -->
+                                <a href="plat-modifier.php?id=<?= $plat->getId() ?>" class="bouton bouton-contour bouton-petit"><?= $t['bouton_modifier'] ?></a>
+
+                                <!-- Suppression : formulaire POST avec l'id du plat -->
+                                <form action="plat-supprimer.php" method="POST">
+                                    <input type="hidden" name="id" value="<?= $plat->getId() ?>">
+                                    <button type="submit" class="bouton bouton-contour bouton-petit"><?= $t['bouton_supprimer'] ?></button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                <?php } ?>
+            </div>
+        <?php } ?>
     </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

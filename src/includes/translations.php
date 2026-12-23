@@ -111,6 +111,8 @@ $translations = [
         'profil_telephone' => 'WhatsApp',
         'profil_ecole' => 'École',
         'profil_mes_plats' => 'Mes plats',
+        'profil_stat_plats' => 'Plats publiés',
+        'profil_stat_portions' => 'Portions données',
         'profil_aucun_plat' => "Tu n'as encore publié aucun plat.",
         'bouton_publier_plat' => '+ Publier un plat',
         'bouton_supprimer' => 'Supprimer',
@@ -129,6 +131,9 @@ $translations = [
         // Photos
         'champ_photo' => 'Photo du plat (facultatif, 2 Mo max.)',
         'champ_photo_remplacer' => 'Nouvelle photo (facultatif, remplace l\'ancienne)',
+        'zone_photo_ajouter' => '+ Ajouter une photo',
+        'zone_photo_changer' => '+ Changer la photo',
+        'zone_photo_info' => 'JPG, PNG ou WEBP · 2 Mo max.',
         'erreur_photo_taille' => "La photo n'a pas pu être envoyée (2 Mo maximum).",
         'erreur_photo_type' => 'La photo doit être une image JPG, PNG ou WEBP.',
 
@@ -274,6 +279,8 @@ $translations = [
         'profil_telephone' => 'WhatsApp',
         'profil_ecole' => 'School',
         'profil_mes_plats' => 'My dishes',
+        'profil_stat_plats' => 'Dishes shared',
+        'profil_stat_portions' => 'Portions given',
         'profil_aucun_plat' => "You haven't shared any dish yet.",
         'bouton_publier_plat' => '+ Share a dish',
         'bouton_supprimer' => 'Delete',
@@ -292,6 +299,9 @@ $translations = [
         // Photos
         'champ_photo' => 'Dish photo (optional, 2 MB max.)',
         'champ_photo_remplacer' => 'New photo (optional, replaces the old one)',
+        'zone_photo_ajouter' => '+ Add a photo',
+        'zone_photo_changer' => '+ Change the photo',
+        'zone_photo_info' => 'JPG, PNG or WEBP · 2 MB max.',
         'erreur_photo_taille' => 'The photo could not be uploaded (2 MB maximum).',
         'erreur_photo_type' => 'The photo must be a JPG, PNG or WEBP image.',
 

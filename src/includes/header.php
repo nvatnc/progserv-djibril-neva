@@ -16,6 +16,7 @@ $t = $t ?? [];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($titre) ?></title>
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 
     <!-- Police Inter (comme sur la maquette) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +30,9 @@ $t = $t ?? [];
 <body>
 
     <header class="entete">
-        <a href="/" class="entete-logo">Tasty Home</a>
+        <a href="/" class="entete-logo">
+            <img src="/assets/img/logo.png" alt="Tasty Home">
+        </a>
 
         <nav class="entete-menu">
             <a href="/plats.php" class="<?= $pageActive === 'plats' ? 'actif' : '' ?>"><?= $t['menu_plats'] ?></a>

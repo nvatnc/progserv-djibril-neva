@@ -179,7 +179,12 @@ require __DIR__ . '/../includes/header.php';
                     <?php if ($photoExiste) { ?>
                         <img class="photo-actuelle" src="/<?= htmlspecialchars($plat->getPhoto()) ?>" alt="<?= htmlspecialchars($plat->getNom()) ?>">
                     <?php } ?>
-                    <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp">
+                    <!-- Le vrai champ fichier est caché : on clique sur la zone en pointillés (son <label>) -->
+                    <input type="file" id="photo" name="photo" class="input-photo" accept=".jpg,.jpeg,.png,.webp">
+                    <label for="photo" class="zone-photo">
+                        <span class="zone-photo-titre"><?= $t['zone_photo_changer'] ?></span>
+                        <span class="zone-photo-info"><?= $t['zone_photo_info'] ?></span>
+                    </label>
                 </div>
 
                 <div class="champ">
